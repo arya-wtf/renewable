@@ -30,14 +30,14 @@ const FAQS = [
 export default function FAQ() {
   return (
     <section className="relative py-28 md:py-36 container-x">
-      <div className="max-w-3xl">
+      <div className="max-w-3xl md:mx-auto md:text-center">
         <SectionLabel>FAQ</SectionLabel>
         <h2 className="font-display mt-4 text-4xl md:text-5xl font-bold leading-[1.1] text-white">
           Common questions.
         </h2>
       </div>
 
-      <div className="mt-14 max-w-3xl divide-y divide-surface-border border-y border-surface-border">
+      <div className="mt-14 max-w-3xl md:mx-auto divide-y divide-surface-border border-y border-surface-border">
         {FAQS.map((f, i) => (
           <details key={f.q} className="group" open={i === 0}>
             <summary className="flex items-center justify-between py-6 gap-6">

@@ -36,7 +36,7 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(15,17,23,0.55) 0%, rgba(15,17,23,0.45) 30%, rgba(15,17,23,0.75) 75%, #0f1117 100%)",
+            "linear-gradient(180deg, rgba(15,17,23,0.7) 0%, rgba(15,17,23,0.55) 35%, rgba(15,17,23,0.82) 75%, #0f1117 100%)",
         }}
       />
       {/* Nav readability gradient */}
@@ -73,7 +73,7 @@ export default function Hero() {
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="#final-cta"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary-hover px-6 py-3.5 text-sm font-semibold text-white transition shadow-[0_0_0_1px_rgba(14,165,233,0.4),0_10px_40px_-10px_rgba(14,165,233,0.6)]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary-strong hover:bg-primary-strong-hover px-6 py-3.5 text-sm font-semibold text-white transition shadow-[0_0_0_1px_rgba(14,165,233,0.5),0_10px_40px_-10px_rgba(14,165,233,0.6)]"
               >
                 Book a Demo
                 <svg

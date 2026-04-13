@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="relative border-t border-surface-border bg-base">
+    <footer className="relative border-t border-surface-border bg-canvas">
       <div className="container-x py-16">
         <div className="grid md:grid-cols-3 gap-10">
           <div>

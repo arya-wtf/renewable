@@ -115,7 +115,7 @@ export default function Problem() {
                 ].map(([id, level, color]) => (
                   <div
                     key={id}
-                    className="flex items-center justify-between rounded-md border border-surface-border bg-base/50 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-md border border-surface-border bg-canvas/50 px-3 py-2 text-xs"
                   >
                     <span className="text-text-secondary font-mono">{id}</span>
                     <span

@@ -44,7 +44,7 @@ export default function Team() {
               className={`absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gradient-to-br ${m.accent} blur-3xl opacity-60`}
             />
             <div className="relative">
-              <div className="h-20 w-20 rounded-2xl border border-surface-border bg-base/60 backdrop-blur flex items-center justify-center font-display text-2xl font-bold text-white">
+              <div className="h-20 w-20 rounded-2xl border border-surface-border bg-canvas/60 backdrop-blur flex items-center justify-center font-display text-2xl font-bold text-white">
                 {m.initials}
               </div>
               <h3 className="mt-6 font-display text-xl font-semibold text-white">

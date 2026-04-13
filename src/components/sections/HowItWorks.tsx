@@ -41,7 +41,7 @@ export default function HowItWorks() {
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
           {STEPS.map((s) => (
             <div key={s.n} className="relative">
-              <div className="relative z-10 mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full border border-primary/40 bg-base font-display text-xl font-bold text-primary shadow-[0_0_40px_-10px_rgba(14,165,233,0.6)]">
+              <div className="relative z-10 mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full border border-primary/40 bg-canvas font-display text-xl font-bold text-primary shadow-[0_0_40px_-10px_rgba(14,165,233,0.6)]">
                 {s.n}
               </div>
               <h3 className="font-display text-xl font-semibold text-white">

@@ -7,21 +7,25 @@
   --surface-border: #334155;
   --primary: #0ea5e9;
   --primary-hover: #38bdf8;
+  --primary-strong: #0369a1;
+  --primary-strong-hover: #0284c7;
   --energy: #22c55e;
   --warning: #f59e0b;
   --critical: #ef4444;
   --text-primary: #e5e5e5;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 }
 
 @theme inline {
-  --color-base: var(--base);
+  --color-canvas: var(--base);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-surface-border: var(--surface-border);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-strong-hover: var(--primary-strong-hover);
   --color-energy: var(--energy);
   --color-warning: var(--warning);
   --color-critical: var(--critical);

@@ -106,27 +106,25 @@ export default function Features() {
         </h2>
       </div>
 
-      <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 auto-rows-[minmax(220px,auto)]">
+      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 auto-rows-fr">
         {CARDS.map((c) => {
-          const span =
-            c.size === "large"
-              ? "col-span-2 md:col-span-2 md:row-span-2"
-              : c.size === "medium"
-              ? "col-span-2 md:col-span-2"
-              : "col-span-1 md:col-span-2";
           return (
             <div
               key={c.title}
-              className={`group relative overflow-hidden rounded-2xl border border-surface-border bg-gradient-to-br from-surface to-surface-2 p-6 md:p-7 transition hover:border-primary/40 ${span}`}
+              className="group relative flex flex-col rounded-2xl border border-surface-border bg-gradient-to-br from-surface to-surface-2 p-6 md:p-7 transition hover:border-primary/40"
             >
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition pointer-events-none" style={{ background: "radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(14,165,233,0.08), transparent 40%)" }} />
-              <h3 className="font-display text-lg md:text-xl font-semibold text-white">
-                {c.title}
-              </h3>
-              <p className="mt-2 text-sm md:text-base text-text-secondary leading-relaxed max-w-md">
-                {c.body}
-              </p>
-              <Visual kind={c.visual} />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition" style={{ background: "radial-gradient(600px circle at 50% 50%, rgba(14,165,233,0.08), transparent 40%)" }} />
+              <div className="relative">
+                <h3 className="font-display text-lg md:text-xl font-semibold text-white">
+                  {c.title}
+                </h3>
+                <p className="mt-3 text-sm md:text-base text-text-secondary leading-relaxed">
+                  {c.body}
+                </p>
+              </div>
+              <div className="relative mt-auto pt-6">
+                <Visual kind={c.visual} />
+              </div>
             </div>
           );
         })}

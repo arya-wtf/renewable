@@ -7,13 +7,13 @@ type Props = {
   className?: string;
 };
 
-// Custom rAF-based fade controller ported from the reference implementation.
-// 250ms fade-in on load/loop start, 250ms fade-out at (duration - 0.55s),
-// debounced by fadingOutRef to avoid repeat timeUpdate triggers.
+// 250ms fade-in on first load, then seamless loop by seeking to 0 at
+// LOOP_AT_SECONDS — no fade-out, so the loop is invisible (no black frame).
+const LOOP_AT_SECONDS = 9;
+
 export default function VideoBackground({ src, className }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const rafRef = useRef<number | null>(null);
-  const fadingOutRef = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -38,11 +38,11 @@ export default function VideoBackground({ src, className }: Props) {
       }
     };
 
-    const fadeTo = (target: number) => {
+    const fadeIn = () => {
       cancelRaf();
       const startOpacity = parseFloat(video.style.opacity || "0");
       const startTime = performance.now();
-      const delta = target - startOpacity;
+      const delta = 1 - startOpacity;
 
       const step = (now: number) => {
         const elapsed = now - startTime;
@@ -61,38 +61,18 @@ export default function VideoBackground({ src, className }: Props) {
     const onLoadedData = () => {
       video.style.opacity = "0";
       video.play().catch(() => {});
-      fadeTo(1);
+      fadeIn();
     };
 
     const onTimeUpdate = () => {
-      if (fadingOutRef.current) return;
-      const remaining = video.duration - video.currentTime;
-      if (!isFinite(remaining)) return;
-      if (remaining <= 0.55) {
-        fadingOutRef.current = true;
-        fadeTo(0);
+      if (video.currentTime >= LOOP_AT_SECONDS) {
+        video.currentTime = 0;
       }
-    };
-
-    const onEnded = () => {
-      cancelRaf();
-      video.style.opacity = "0";
-      window.setTimeout(() => {
-        try {
-          video.currentTime = 0;
-          video.play().catch(() => {});
-          fadingOutRef.current = false;
-          fadeTo(1);
-        } catch {
-          // noop
-        }
-      }, 100);
     };
 
     video.style.opacity = "0";
     video.addEventListener("loadeddata", onLoadedData);
     video.addEventListener("timeupdate", onTimeUpdate);
-    video.addEventListener("ended", onEnded);
 
     if (video.readyState >= 2) onLoadedData();
 
@@ -100,7 +80,6 @@ export default function VideoBackground({ src, className }: Props) {
       cancelRaf();
       video.removeEventListener("loadeddata", onLoadedData);
       video.removeEventListener("timeupdate", onTimeUpdate);
-      video.removeEventListener("ended", onEnded);
     };
   }, []);
 

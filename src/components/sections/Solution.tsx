@@ -51,7 +51,7 @@ function DashboardWireframe() {
             ].map(([label, val, color]) => (
               <div
                 key={label}
-                className="rounded-lg border border-surface-border bg-base/40 px-3 py-2.5"
+                className="rounded-lg border border-surface-border bg-canvas/40 px-3 py-2.5"
               >
                 <div className="text-[10px] uppercase tracking-widest text-text-muted">
                   {label}
@@ -74,7 +74,7 @@ function DashboardWireframe() {
           </div>
 
           {/* Chart placeholder */}
-          <div className="rounded-lg border border-surface-border bg-base/40 p-4">
+          <div className="rounded-lg border border-surface-border bg-canvas/40 p-4">
             <div className="flex items-center justify-between mb-3">
               <div className="text-[11px] text-text-secondary">Risk distribution</div>
               <div className="text-[10px] text-text-muted">Last 12 months</div>
@@ -99,7 +99,7 @@ function DashboardWireframe() {
             ].map(([id, type, level, color]) => (
               <div
                 key={id}
-                className="flex items-center justify-between rounded-md border border-surface-border bg-base/40 px-3 py-2 text-[11px]"
+                className="flex items-center justify-between rounded-md border border-surface-border bg-canvas/40 px-3 py-2 text-[11px]"
               >
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-text-secondary">{id}</span>

@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-base text-text-primary">
+      <body className="min-h-full flex flex-col bg-canvas text-text-primary">
         {children}
       </body>
     </html>
